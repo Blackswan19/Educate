@@ -43,8 +43,8 @@ button {
 .app {
 width: 100%;
     min-height: 100vh;
-    padding: 25px 5%;
-    display: flex;gap: 10px;
+    padding: 20px 10px;
+    display: flex;
     flex-direction: column;
     align-items: center;
 }
@@ -234,12 +234,12 @@ svg {
 }
 
 .stats {
-     width: 100%;
+   width: 100%;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0;
-    padding: 10px 4px 0;
+    padding: 10px 0;
     color: #777;
     font-size: 12px;
 }
@@ -424,10 +424,7 @@ footer a:hover {
 }
 
 @media(max-width:650px) {
-  .app {
-    padding: 10px;
-  }
-
+ 
   header {
     margin-bottom: 0px;
   }
@@ -480,12 +477,6 @@ body.fullscreen-mode #paragraphInput {
 </head>
 
 <body>
-<div class="stats">
-    <span>Words: <strong id="wordCount">0</strong></span>
-    <span>Characters: <strong id="charCount">0</strong></span>
-    <span>Lines: <strong id="lineCount">1</strong></span>
-    <span id="cursorPosition">Ln 1, Col 1</span>
-  </div>
 
 <div class="app" id="app">
  
@@ -531,6 +522,12 @@ body.fullscreen-mode #paragraphInput {
 <main class="editor-area">
   <div class="search-bar" id="searchBar">
     <input type="text" id="searchInput" placeholder="Search..." oninput="searchText()">
+  </div>
+<div class="stats">
+    <span>Words: <strong id="wordCount">0</strong></span>
+    <span>Characters: <strong id="charCount">0</strong></span>
+    <span>Lines: <strong id="lineCount">1</strong></span>
+    <span id="cursorPosition">Ln 1, Col 1</span>
   </div>
 
   <div class="textarea-wrap">
@@ -590,6 +587,7 @@ body.fullscreen-mode #paragraphInput {
     </button>
   </div>
 </main>
+
 </div>
 
 <div class="toast" id="toast"></div>
