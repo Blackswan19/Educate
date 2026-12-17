@@ -16,10 +16,18 @@
   padding: 0;
   box-sizing: border-box;
 }
-
+* {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
 :root {
-  --blue: #287bff;
-  --bg: #050505;
+  --blue: blue;
+  --bg: black;
   --text: #f4f4f4;
 }
 
@@ -270,20 +278,18 @@ footer a:hover {
 
 .toast {
   position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translate(-50%, 15px);
-  opacity: 0;
-  pointer-events: none;
-  background: #242424;
-  border: 1px solid rgba(255,255,255,.1);
-  color: white;
-  padding: 11px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  z-index: 100;
-  transition: .3s;
-  box-shadow: 0 5px 25px rgba(0,0,0,.4);
+    bottom: 90px;
+    left: 50%;
+    transform: translate(-50%, 15px);
+    opacity: 0;
+    pointer-events: none;
+    background: blue;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 99px;
+    font-size: 16px;
+    z-index: 300;
+    transition: .3s;
 }
 
 .toast.show {
@@ -379,7 +385,7 @@ footer a:hover {
 .saved-item button {
   border: none;
   background: transparent;
-  color: #69a2ff;
+  color: blue;
   font-size: 12px;
 }
 
@@ -618,7 +624,8 @@ body.fullscreen-mode #paragraphInput {
 <script>
 const editor = document.getElementById("paragraphInput");
 const toast = document.getElementById("toast");
-
+document.addEventListener("gesturestart", e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
 let toastTimer;
 let autoSaveTimer;
 let isUppercase = false;
@@ -635,7 +642,7 @@ function showMessage(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.classList.remove("show");
-  }, 2300);
+  }, 1001000002300);
 }
 
 function updateStats() {
